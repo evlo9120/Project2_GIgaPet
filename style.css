@@ -1,86 +1,225 @@
 
-* {
-    box-sizing: border-box;
-  }
-  
-  body {
-    font-family: helvetica, arial, sans-serif;
-    margin: 25px;
-  }
-  
-  main {
-    display:block;
-    height:175px;
-  }
-  
-  header {
-    border-bottom: 1px solid black;
-  }
-  
-  h1 {
-    font-weight: bold;
-    color: #000;
-  }
-  
-  .bold {
-    font-weight: bold;
-  }
-  
-  p {
-    max-width: 600px;
-  }
-  
-  
-  li {
-    margin-bottom: 5px;
-  }
-  
-  footer {
-    padding-top: 25px;
-    border-top: 1px solid black;
-  }
-  
-  footer a {
-    float:left;
-    margin:5px;
-  }
-  
-  .pet-image {
-    height:250px;
-  }
-  
-  .dashboard div {
-    display:block;
-  }
-  
-  .pet-image-container {
-    float:left;
-    padding:10px;
-  }
-  
-  .dashboard {
-    float:left;
-    padding:20px;
-  }
-  
-  .button-container {
-    margin-top:20px;
-  }
-  
-  .button-container button {
-    width: 100px;
-      margin-right: 10px;
-      text-align: center;
-      display: inline-block;
-      float: left;
-    font-size:15px;
-    background-color: #1e2835;
-    border-color: #404853;
-    cursor:pointer;
-    background-image: linear-gradient(to bottom,rgba(246,246,246,.1)0%,rgba(30,40,53,0)66%);
-    color: #fafafa;
-  }
+:root {
+  --backdrop: #1b1b1b;
+  --panel: #2d2d2d;
+  --panel-raised: #3b3b3b;
+  --panel-hover: #4a4a4a;
+  --line: #131313;
+  --text: #d9d9d9;
+  --text-dim: #8f8f8f;
+  --accent: #ffb400;
 
-  .stats-panel {
-    display: none;
+  --clip-treat: #f2c230;
+  --clip-play: #5cc96b;
+  --clip-exercise: #4fa3f0;
+  --clip-donut: #ff6b3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--backdrop);
+  color: var(--text);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ---------- Title ---------- */
+
+header {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--accent);
+  padding: 8px 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ---------- Main layout ---------- */
+
+main {
+  max-width: 760px;
+  margin: 2px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  height: auto;
+}
+
+.pet-image-container,
+.dashboard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  float: none;
+}
+
+.pet-image-container {
+  flex: 0 0 auto;
+  padding: 8px;
+}
+
+.dashboard {
+  flex: 1 1 320px;
+  padding: 0;
+}
+
+/* Supports both class spellings so the hover/click effects still apply */
+.pet-image,
+.pet_image {
+  display: block;
+  height: 250px;
+  max-width: 100%;
+  background: var(--backdrop);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+/* ---------- Stat rows ---------- */
+
+.dashboard div {
+  display: block;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-dim);
+}
+
+.dashboard div strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.dashboard .name,
+.dashboard .power_level,
+.dashboard .happiness,
+.dashboard .illness {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Pet reply status bar ---------- */
+
+p {
+  max-width: none;
+}
+
+.pet-reply {
+  margin: 0;
+  min-height: 34px;
+  padding: 8px 12px;
+  background: var(--backdrop);
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+}
+
+/* ---------- Buttons ---------- */
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 8px;
+}
+
+.button-container button {
+  flex: 1 1 90px;
+  width: auto;
+  margin: 0;
+  float: none;
+  padding: 10px 8px;
+  background: var(--panel-raised);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--text-dim);
+  border-radius: 0;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.button-container button:hover {
+  background: var(--panel-hover);
+}
+
+/* Active press */
+.button-container button:active {
+  color: #111;
+}
+
+.treat-button {
+  border-top-color: var(--clip-treat) !important;
+}
+.treat-button:active {
+  background: var(--clip-treat) !important;
+}
+
+.play-button {
+  border-top-color: var(--clip-play) !important;
+}
+.play-button:active {
+  background: var(--clip-play) !important;
+}
+
+.exercise-button {
+  border-top-color: var(--clip-exercise) !important;
+}
+.exercise-button:active {
+  background: var(--clip-exercise) !important;
+}
+
+.mayonaise_donut-button {
+  border-top-color: var(--clip-donut) !important;
+}
+.mayonaise_donut-button:active {
+  background: var(--clip-donut) !important;
+}
+
+/* Visible keyboard focus */
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ---------- Leftovers ---------- */
+
+.bold {
+  font-weight: bold;
+}
+
+li {
+  margin-bottom: 5px;
+}
+
+footer {
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+footer a {
+  color: var(--accent);
+  margin: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-image,
+  .pet_image {
+    transition: none;
   }
+}
